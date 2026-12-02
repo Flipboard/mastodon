@@ -1,18 +1,20 @@
 - content_for :page_title do
   - if @scope == :user
-    = t('.user.title', type: I18n.t(@type_name, scope: 'unsubscriptions.notification_emails'))
+    = t('.user.title', type: I18n.t(@type, scope: 'unsubscriptions.notification_emails'))
   - elsif @scope == :email_subscription
     = t('.email_subscription.title', name: display_name(@recipient.account))
 
 .simple_form
   %h1.title
     - if @scope == :user
-      = t('.user.title', type: I18n.t(@type_name, scope: 'unsubscriptions.notification_emails'))
+      = t('.user.title', type: I18n.t(@type, scope: 'unsubscriptions.notification_emails'))
     - elsif @scope == :email_subscription
       = t('.email_subscription.title', name: display_name(@recipient.account))
   %p.lead
     - if @scope == :user
-      = t('.user.confirmation_html')
+      = t '.user.confirmation_html',
+          domain: content_tag(:strong, site_hostname),
+          type: content_tag(:strong, I18n.t(@type, scope: 'unsubscriptions.notification_emails'))
     - elsif @scope == :email_subscription
       = t('.email_subscription.confirmation_html')
 
