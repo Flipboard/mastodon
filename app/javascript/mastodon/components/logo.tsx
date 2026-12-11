@@ -20,7 +20,7 @@ export const IconLogo: React.FC<React.ComponentPropsWithRef<'svg'>> = ({
   ...otherProps
 }) => (
   <IconLogoSvg
-    viewBox='0 0 500 620'
+    viewBox='0 0 620 500'
     className={classNames('logo logo--icon', className)}
     role={role}
     aria-label={role !== 'presentation' ? 'Mastodon' : undefined}
