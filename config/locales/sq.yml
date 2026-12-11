@@ -101,10 +101,12 @@ sq:
       enable_unconfirmed: Lejo email ripohimi
       enabled: E aktivizuar
       enabled_msg: U hoq me sukses ngrirja për llogarinë e %{username}
+      flipboard_username: Flipboard emër përdoruesi
       followers: Ndjekës
       follows: Ndjekje
       header: Krye
       inbox_url: URL Mesazhesh të Marrë
+      invite_request_flipboard_username: Flipboard emër përdoruesi
       invite_request_text: Arsye për pjesëmarrje
       invited_by: Ftuar nga
       ip: IP

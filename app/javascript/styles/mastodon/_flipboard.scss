@@ -1,0 +1,39 @@
+// Flipboard brand theme override, layered on Mastodon 5.0's design-token system
+// (styles/mastodon/tokens/theme/*). 5.0 routes brand/accent color through the
+// default "indigo" accent: tokens/index.scss emits --color-indigo-* under `html`,
+// then base-indigo maps --base-color-fg-accent / --base-color-bg-accent to
+// specific indigo stops (light: 700 text, 500 bg; dark: 200), and the brand
+// tokens (--color-text-brand, --color-bg-brand-base, --color-border-brand) read
+// those. Replacing the indigo ramp with Flipboard red here turns all brand UI red
+// in light, dark and high-contrast, with no per-component overrides.
+
+// This file is @use'd after 'mastodon/tokens' in application.scss, so this `html`
+// block wins over the palette's own `html` block (same specificity, later wins).
+// Keep this file as the ENTIRE Flipboard theming delta so version bumps stay cheap.
+
+html {
+  // Brand ramp: Flipboard red replaces Mastodon indigo. Stops mirror 5.0's indigo
+  // lightness curve so the stops it picks keep good contrast:
+  //   light --color-text-brand = 700, light --color-bg-brand-base = 500,
+  //   dark --color-text-brand + bg-accent = 200 (4.x used 300; 5.0 shifted it).
+  --color-indigo-50: #fff1f1;
+  --color-indigo-100: #ffe0e0;
+  --color-indigo-200: #f55858; // dark-mode --color-text-brand + bg-accent
+  --color-indigo-300: #f55858;
+  --color-indigo-400: #f54848;
+  --color-indigo-500: #f53838; // Flipboard brand red (light bg-brand)
+  --color-indigo-600: #f52828;
+  --color-indigo-700: #db2020; // light-mode --color-text-brand
+  --color-indigo-800: #aa1a1a;
+  --color-indigo-900: #841717;
+  --color-indigo-950: #490a0a;
+
+  // Flipboard aqua link-underline accent
+  --flipboard-underline: #0bf9ea;
+}
+
+// Aqua underline accent on links (text-decoration-color is inert unless the link
+// is actually underlined, so this is safe to apply broadly).
+a {
+  text-decoration-color: var(--flipboard-underline);
+}

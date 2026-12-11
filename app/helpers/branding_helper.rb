@@ -6,7 +6,7 @@ module BrandingHelper
   end
 
   def logo_as_symbol_icon
-    inline_svg_tag 'logo-symbol-icon.svg', class: 'logo logo--icon', view_box: '0 0 79 79'
+    inline_svg_tag 'logo-symbol-icon.svg', class: 'logo logo--icon', view_box: '0 0 500 620'
   end
 
   def logo_as_symbol_wordmark
