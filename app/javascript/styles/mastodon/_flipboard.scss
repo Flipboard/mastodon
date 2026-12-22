@@ -31,3 +31,14 @@ html:not([data-color-scheme]) {
 a {
   text-decoration-color: #0bf9ea;
 }
+
+// Keep the brand symbol (IconLogo, e.g. the "powered by" mark) Flipboard red in
+// both themes. 5.0 inlines the SVG and paints it with currentColor, so it would
+// otherwise follow the text color. Force the brand red on the svg and its paths.
+svg.logo--icon {
+  fill: #f53838;
+
+  path {
+    fill: #f53838;
+  }
+}
